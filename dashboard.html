@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - TUZE B.I.C.</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="modern-nav">
+        <div class="nav-wrapper">
+            <div class="nav-brand">
+                <a href="index.html" class="brand-link">
+                    <img src="images/Main_logo-removebg-preview.png" alt="TUZE B.I.C." class="brand-logo">
+                    <div class="brand-text">
+                        <span class="brand-name">TUZE B.I.C.</span>
+                        <span class="brand-tagline">Built to Endure, Crafted to Impress</span>
+                    </div>
+                </a>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="contact.html" class="cta-button-nav">Get Free Quote</a>
+                <a href="php/logout.php" class="cta-button-nav" style="background: var(--primary-brown);">Logout</a>
+                <button class="mobile-toggle">
+                    <span class="toggle-bar"></span>
+                    <span class="toggle-bar"></span>
+                    <span class="toggle-bar"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard-section">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h1>Welcome, <span id="userName">User</span>!</h1>
+                <p>Manage your account and view your projects</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Profile Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2>My Profile</h2>
+                        <span class="card-icon">👤</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="profile-info">
+                            <div class="info-item">
+                                <label>Name:</label>
+                                <span id="profileName">Loading...</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Email:</label>
+                                <span id="profileEmail">Loading...</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Phone:</label>
+                                <span id="profilePhone">Not provided</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Member Since:</label>
+                                <span id="profileCreated">Loading...</span>
+                            </div>
+                        </div>
+                        <a href="profile.html" class="btn-primary-pdf">Edit Profile</a>
+                    </div>
+                </div>
+
+                <!-- Quick Actions Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2>Quick Actions</h2>
+                        <span class="card-icon">⚡</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="action-buttons">
+                            <a href="contact.html" class="action-btn">
+                                <span class="action-icon">📞</span>
+                                <span>Request Quote</span>
+                            </a>
+                            <a href="portfolio.html" class="action-btn">
+                                <span class="action-icon">📷</span>
+                                <span>View Portfolio</span>
+                            </a>
+                            <a href="services.html" class="action-btn">
+                                <span class="action-icon">🛠️</span>
+                                <span>Our Services</span>
+                            </a>
+                            <a href="profile.html" class="action-btn">
+                                <span class="action-icon">⚙️</span>
+                                <span>Settings</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Stats -->
+                <div class="dashboard-card full-width">
+                    <div class="card-header">
+                        <h2>Account Information</h2>
+                        <span class="card-icon">📊</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <div class="stat-number" id="quoteRequests">0</div>
+                                <div class="stat-label">Quote Requests</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number" id="activeProjects">0</div>
+                                <div class="stat-label">Active Projects</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number" id="completedProjects">0</div>
+                                <div class="stat-label">Completed</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number" id="accountAge">0</div>
+                                <div class="stat-label">Days Member</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-pdf">
+        <div class="footer-container-pdf">
+            <div class="footer-content-pdf">
+                <div class="footer-logo-pdf">
+                    <img src="images/Bkack_and_White_main_logo-removebg-preview.png" alt="TUZE B.I.C.">
+                    <p class="footer-tagline-pdf">Quality Carpentry Since 2015</p>
+                </div>
+                <div class="footer-links-pdf">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact-pdf">
+                    <h4>Contact Info</h4>
+                    <div class="contact-info-item-pdf">
+                        <span class="icon">📞</span>
+                        <span>(+27) 76 176 2829</span>
+                    </div>
+                    <div class="contact-info-item-pdf">
+                        <span class="icon">✉️</span>
+                        <span>info@tuzebic.com</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom-pdf">
+                <p>&copy; 2025 TUZE B.I.C. Carpentry. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/navbar.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+<style>
+:root {
+    --primary-brown: #8B4513;
+    --secondary-cream: #F5F5F0;
+    --accent-gold: #D4AF37;
+    --text-dark: #2C2C2C;
+    --text-light: #666666;
+    --white: #FFFFFF;
+    --footer-dark: #1A1A1A;
+    --border-light: #E5E5E5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--secondary-cream);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Modern Navbar */
+.modern-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.nav-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+}
+
+.brand-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 15px;
+}
+
+.brand-logo {
+    height: 50px;
+    width: auto;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-brown);
+    letter-spacing: 1px;
+}
+
+.brand-tagline {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    font-weight: 400;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+    margin: 0;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+    padding: 5px 0;
+}
+
+.nav-link:hover {
+    color: var(--accent-gold);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.cta-button-nav {
+    background: var(--accent-gold);
+    color: var(--white);
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.cta-button-nav:hover {
+    background: var(--primary-brown);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.mobile-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.toggle-bar {
+    width: 25px;
+    height: 3px;
+    background: var(--text-dark);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Dashboard Section */
+.dashboard-section {
+    min-height: 100vh;
+    padding: 120px 20px 60px;
+}
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.dashboard-header h1 {
+    font-size: 3rem;
+    color: var(--primary-brown);
+    margin-bottom: 10px;
+}
+
+.dashboard-header h1 span {
+    color: var(--accent-gold);
+}
+
+.dashboard-header p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.dashboard-card {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    border: 1px solid var(--border-light);
+}
+
+.dashboard-card.full-width {
+    grid-column: 1 / -1;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--secondary-cream);
+}
+
+.card-header h2 {
+    color: var(--primary-brown);
+    font-size: 1.5rem;
+}
+
+.card-icon {
+    font-size: 2rem;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    background: var(--secondary-cream);
+    border-radius: 8px;
+}
+
+.info-item label {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.info-item span {
+    color: var(--text-light);
+}
+
+.btn-primary-pdf {
+    background: var(--accent-gold);
+    color: var(--white);
+    padding: 14px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.btn-primary-pdf:hover {
+    background: var(--primary-brown);
+    transform: translateY(-2px);
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.action-btn {
+    background: var(--secondary-cream);
+    padding: 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.action-btn:hover {
+    background: var(--accent-gold);
+    color: var(--white);
+    border-color: var(--primary-brown);
+    transform: translateY(-5px);
+}
+
+.action-icon {
+    font-size: 2rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.stat-box {
+    background: var(--secondary-cream);
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--accent-gold);
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* Footer */
+.footer-pdf {
+    background: var(--footer-dark);
+    color: var(--white);
+    padding: 60px 0 20px;
+    margin-top: 80px;
+}
+
+.footer-container-pdf {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-content-pdf {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 40px;
+}
+
+.footer-logo-pdf img {
+    height: 50px;
+    margin-bottom: 15px;
+}
+
+.footer-tagline-pdf {
+    color: var(--accent-gold);
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.footer-links-pdf h4,
+.footer-contact-pdf h4 {
+    color: var(--accent-gold);
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.footer-links-pdf ul {
+    list-style: none;
+}
+
+.footer-links-pdf li {
+    margin-bottom: 10px;
+}
+
+.footer-links-pdf a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links-pdf a:hover {
+    color: var(--accent-gold);
+}
+
+.contact-info-item-pdf {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    color: #ccc;
+}
+
+.contact-info-item-pdf .icon {
+    margin-right: 10px;
+    color: var(--accent-gold);
+}
+
+.footer-bottom-pdf {
+    border-top: 1px solid #333;
+    padding-top: 20px;
+    text-align: center;
+    color: #999;
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+    }
+    
+    .mobile-toggle {
+        display: flex;
+    }
+    
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .action-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-content-pdf {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</html>

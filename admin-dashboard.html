@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - TUZE B.I.C.</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="modern-nav">
+        <div class="nav-wrapper">
+            <div class="nav-brand">
+                <a href="index.html" class="brand-link">
+                    <img src="images/Main_logo-removebg-preview.png" alt="TUZE B.I.C." class="brand-logo">
+                    <div class="brand-text">
+                        <span class="brand-name">TUZE B.I.C.</span>
+                        <span class="brand-tagline">Admin Panel</span>
+                    </div>
+                </a>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Website</a></li>
+                <li><a href="admin-dashboard.html" class="nav-link active">Dashboard</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <span class="admin-badge">Admin</span>
+                <a href="php/logout.php" class="cta-button-nav" style="background: var(--primary-brown);">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Dashboard Section -->
+    <section class="admin-dashboard-section">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h1>Admin Dashboard</h1>
+                <p>Manage your TUZE B.I.C. business</p>
+            </div>
+
+            <!-- Overview Stats -->
+            <div class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #4CAF50;">👥</div>
+                    <div class="stat-info">
+                        <h3 id="totalUsers">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #2196F3;">📧</div>
+                    <div class="stat-info">
+                        <h3 id="totalMessages">0</h3>
+                        <p>Contact Messages</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #FF9800;">📁</div>
+                    <div class="stat-info">
+                        <h3 id="totalProjects">0</h3>
+                        <p>Portfolio Projects</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #9C27B0;">⭐</div>
+                    <div class="stat-info">
+                        <h3 id="newMessages">0</h3>
+                        <p>New Messages</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Management Sections -->
+            <div class="admin-grid">
+                <!-- Users Management -->
+                <div class="admin-card">
+                    <div class="card-header">
+                        <h2>Recent Users</h2>
+                        <span class="card-icon">👥</span>
+                    </div>
+                    <div class="card-body">
+                        <div id="usersList" class="data-list">
+                            <p class="loading">Loading users...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Messages -->
+                <div class="admin-card">
+                    <div class="card-header">
+                        <h2>Contact Messages</h2>
+                        <span class="card-icon">📧</span>
+                    </div>
+                    <div class="card-body">
+                        <div id="messagesList" class="data-list">
+                            <p class="loading">Loading messages...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="admin-card full-width">
+                    <div class="card-header">
+                        <h2>Quick Actions</h2>
+                        <span class="card-icon">⚡</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="admin-actions">
+                            <button class="admin-action-btn" onclick="refreshData()">
+                                <span class="action-icon">🔄</span>
+                                <span>Refresh Data</span>
+                            </button>
+                            <button class="admin-action-btn" onclick="window.location.href='admin.html'">
+                                <span class="action-icon">⚙️</span>
+                                <span>Settings</span>
+                            </button>
+                            <button class="admin-action-btn" onclick="window.location.href='index.html'">
+                                <span class="action-icon">🌐</span>
+                                <span>View Website</span>
+                            </button>
+                            <button class="admin-action-btn" onclick="exportData()">
+                                <span class="action-icon">📊</span>
+                                <span>Export Data</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/navbar.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+</body>
+<style>
+:root {
+    --primary-brown: #8B4513;
+    --secondary-cream: #F5F5F0;
+    --accent-gold: #D4AF37;
+    --text-dark: #2C2C2C;
+    --text-light: #666666;
+    --white: #FFFFFF;
+    --footer-dark: #1A1A1A;
+    --border-light: #E5E5E5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--secondary-cream);
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Modern Navbar */
+.modern-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.nav-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+}
+
+.brand-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 15px;
+}
+
+.brand-logo {
+    height: 50px;
+    width: auto;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-brown);
+    letter-spacing: 1px;
+}
+
+.brand-tagline {
+    font-size: 0.75rem;
+    color: var(--accent-gold);
+    font-weight: 600;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+    margin: 0;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+    padding: 5px 0;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--accent-gold);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.admin-badge {
+    background: var(--primary-brown);
+    color: var(--white);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.cta-button-nav {
+    background: var(--accent-gold);
+    color: var(--white);
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.cta-button-nav:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* Admin Dashboard */
+.admin-dashboard-section {
+    min-height: 100vh;
+    padding: 120px 20px 60px;
+}
+
+.dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.dashboard-header h1 {
+    font-size: 3rem;
+    color: var(--primary-brown);
+    margin-bottom: 10px;
+}
+
+.dashboard-header p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+
+.stats-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: var(--white);
+}
+
+.stat-info h3 {
+    font-size: 2.5rem;
+    color: var(--primary-brown);
+    margin-bottom: 5px;
+}
+
+.stat-info p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+}
+
+.admin-card {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.admin-card.full-width {
+    grid-column: 1 / -1;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--secondary-cream);
+}
+
+.card-header h2 {
+    color: var(--primary-brown);
+    font-size: 1.5rem;
+}
+
+.card-icon {
+    font-size: 2rem;
+}
+
+.data-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.data-item {
+    padding: 15px;
+    background: var(--secondary-cream);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--accent-gold);
+}
+
+.data-item h4 {
+    color: var(--primary-brown);
+    margin-bottom: 5px;
+}
+
+.data-item p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 3px;
+}
+
+.data-item .item-meta {
+    font-size: 0.8rem;
+    color: #999;
+    margin-top: 8px;
+}
+
+.loading {
+    text-align: center;
+    color: var(--text-light);
+    padding: 20px;
+}
+
+.admin-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.admin-action-btn {
+    background: var(--secondary-cream);
+    border: 2px solid transparent;
+    padding: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    color: var(--text-dark);
+}
+
+.admin-action-btn:hover {
+    background: var(--accent-gold);
+    color: var(--white);
+    border-color: var(--primary-brown);
+    transform: translateY(-5px);
+}
+
+.action-icon {
+    font-size: 2rem;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.status-new {
+    background: #E3F2FD;
+    color: #1976D2;
+}
+
+.status-read {
+    background: #E8F5E9;
+    color: #388E3C;
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+    }
+    
+    .admin-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-overview {
+        grid-template-columns: 1fr;
+    }
+    
+    .admin-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+</html>
